@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>清新茶行｜林口在地台灣高山茶專賣 · 產區風味誌</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --tea-paper: #FAF7F2;
+      --tea-paper-alt: #F2ECE1;
+      --tea-card: #FFFFFF;
+      --tea-ink: #1F2A24;
+      --tea-muted: #5C6B62;
+      --tea-green: #2E4F3E;
+      --tea-green-light: #4A735D;
+      --tea-gold: #B08948;
+      --tea-amber: #C99E5C;
+      --tea-border: #E5DDD0;
+    }
+
+    body {
+      background-color: var(--tea-paper);
+      color: var(--tea-ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+    }
+
+    .font-serif-tc {
+      font-family: "Noto Serif TC", "Songti TC", "PMingLiU", "Source Han Serif TC", Georgia, serif;
+    }
+
+    /* Flavor Wheel Wedge Transitions */
+    .wheel-wedge {
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, filter 0.2s ease;
+      transform-origin: 220px 220px;
+    }
+    .wheel-wedge:hover {
+      filter: brightness(1.06);
+      transform: scale(1.025);
+    }
+    .wheel-wedge.active {
+      filter: brightness(1.08);
+      transform: scale(1.04);
+      stroke: #1F2A24;
+      stroke-width: 2.2px;
+    }
+    .wheel-wedge.dimmed {
+      opacity: 0.42;
+    }
+
+    .tea-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .tea-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px -12px rgba(31, 42, 36, 0.14);
+      border-color: var(--tea-green-light);
+    }
+
+    .tea-card.highlighted {
+      border-color: var(--tea-gold);
+      box-shadow: 0 0 0 2px rgba(176, 137, 72, 0.25), 0 16px 36px -12px rgba(46, 79, 62, 0.18);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--tea-paper); }
+    ::-webkit-scrollbar-thumb { background: #CFC6B8; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #AFA392; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#2E4F3E] selection:text-white">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FAF7F2]/90 border-b border-[#E5DDD0]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-full bg-[#2E4F3E] text-[#FAF7F2] flex items-center justify-center shadow-sm group-hover:bg-[#3B644F] transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 21c-4.5-2.5-7-6.5-7-11 0-3.5 2.5-6.5 7-8 4.5 1.5 7 4.5 7 8 0 4.5-2.5 8.5-7 11z" />
+            <path d="M12 21V9" />
+            <path d="M12 14l3-2.5" />
+            <path d="M12 11.5L9 9" />
+          </svg>
+        </div>
+        <div>
+          <div class="font-serif-tc text-lg font-bold tracking-wider text-[#1F2A24] leading-tight">清新茶行</div>
+          <div class="text-[11px] tracking-widest text-[#5C6B62]">CHINGSING TEA · 林口</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#425048]">
+        <a href="#flavor-wheel" class="hover:text-[#2E4F3E] transition-colors">互動風味輪</a>
+        <a href="#teas" class="hover:text-[#2E4F3E] transition-colors">五款精選茶品</a>
+        <a href="#terroir" class="hover:text-[#2E4F3E] transition-colors">海拔與產區</a>
+        <a href="#brewing" class="hover:text-[#2E4F3E] transition-colors">沖泡計時器</a>
+        <a href="#visit" class="px-4 py-1.5 rounded-full bg-[#2E4F3E] text-white hover:bg-[#233D30] transition-colors">門市資訊</a>
+      </nav>
+
+      <!-- Mobile menu button -->
+      <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg border border-[#E5DDD0] text-[#2E4F3E]" aria-label="開啟選單">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+    <!-- Mobile Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-[#E5DDD0] bg-[#FAF7F2] px-4 py-3 space-y-2 text-sm">
+      <a href="#flavor-wheel" class="block py-1.5 text-[#1F2A24] hover:text-[#2E4F3E]">互動風味輪</a>
+      <a href="#teas" class="block py-1.5 text-[#1F2A24] hover:text-[#2E4F3E]">五款精選茶品</a>
+      <a href="#terroir" class="block py-1.5 text-[#1F2A24] hover:text-[#2E4F3E]">海拔與產區</a>
+      <a href="#brewing" class="block py-1.5 text-[#1F2A24] hover:text-[#2E4F3E]">沖泡計時器</a>
+      <a href="#visit" class="block py-1.5 font-semibold text-[#2E4F3E]">門市資訊與聯絡</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative overflow-hidden border-b border-[#E5DDD0]">
+    <!-- Subtle mountain SVG backdrop -->
+    <div class="absolute inset-0 pointer-events-none opacity-25">
+      <svg viewBox="0 0 1440 500" preserveAspectRatio="none" class="w-full h-full">
+        <path d="M0,380 Q240,290 480,340 T960,310 T1440,360 L1440,500 L0,500 Z" fill="#D9E2DA" />
+        <path d="M0,420 Q320,350 640,395 T1200,370 T1440,410 L1440,500 L0,500 Z" fill="#C4D3C7" />
+      </svg>
+    </div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 grid md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EFE9DC] border border-[#DFD5C3] text-xs font-medium text-[#5A4B32] tracking-wide">
+          <span class="w-2 h-2 rounded-full bg-[#2E4F3E]"></span>
+          新北市林口區在地經營 · 嚴選台灣原葉高山茶
+        </div>
+        <h1 class="font-serif-tc text-3xl sm:text-5xl font-bold text-[#1F2A24] leading-[1.28] tracking-tight">
+          一杯山嵐清韻，<br />
+          <span class="text-[#2E4F3E]">品讀台灣山頭的四季茶香</span>
+        </h1>
+        <p class="text-base sm:text-lg text-[#4D5B53] max-w-xl leading-relaxed">
+          在<strong class="text-[#1F2A24] font-semibold">清新茶行</strong>，我們相信好茶不需要艱澀的術語。從平緩丘陵奔放花香的<strong class="font-medium text-[#2E4F3E]">四季春</strong>，到兩千公尺以上冷冽甘醇的<strong class="font-medium text-[#2E4F3E]">梨山烏龍</strong>，每一款茶都誠實標示產區、海拔與風味輪廓，陪您找到最順口的那一泡茶。
+        </p>
+        <div class="flex flex-wrap items-center gap-3.5 pt-2">
+          <a href="#flavor-wheel" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#2E4F3E] text-white font-medium text-sm shadow-sm hover:bg-[#233D30] transition-all">
+            <span>用風味輪找茶</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </a>
+          <a href="#teas" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-[#D4C9B8] text-[#1F2A24] font-medium text-sm hover:border-[#2E4F3E] hover:text-[#2E4F3E] transition-all">
+            瀏覽五款精選茶品
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Visual: Tea Tasting Composition Card -->
+      <div class="md:col-span-5 flex justify-center">
+        <div class="relative w-full max-w-sm bg-white/90 backdrop-blur rounded-3xl border border-[#E5DDD0] p-6 shadow-lg float-slow">
+          <div class="flex items-center justify-between border-b border-[#EFE9DC] pb-4 mb-4">
+            <div>
+              <p class="text-xs uppercase tracking-widest text-[#8C7A5B]">ALTITUDE RANGE</p>
+              <p class="font-serif-tc text-xl font-bold text-[#1F2A24]">200m — 2,400m+</p>
+            </div>
+            <span class="px-2.5 py-1 text-xs rounded-md bg-[#EBF2ED] text-[#2E4F3E] font-medium">100% 台灣茶區</span>
+          </div>
+
+          <!-- Minimalist Tea Cup & Leaf SVG Illustration -->
+          <div class="py-3 flex justify-center">
+            <svg viewBox="0 0 260 150" class="w-60 h-36">
+              <!-- Steam -->
+              <path d="M105,42 Q98,28 108,16" fill="none" stroke="#B08948" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+              <path d="M130,36 Q137,22 127,10" fill="none" stroke="#B08948" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+              <path d="M155,42 Q148,28 158,16" fill="none" stroke="#B08948" stroke-width="1.8" stroke-linecap="round" opacity="0.5"/>
+              <!-- Saucer -->
+              <ellipse cx="130" cy="124" rx="72" ry="12" fill="#EFE9DC" stroke="#D5CBB8" stroke-width="1.5"/>
+              <!-- Cup -->
+              <path d="M82,66 Q82,118 130,118 Q178,118 178,66 Z" fill="#FAF7F2" stroke="#2E4F3E" stroke-width="2"/>
+              <!-- Tea Liquor -->
+              <ellipse cx="130" cy="66" rx="48" ry="11" fill="#E8C96D" stroke="#2E4F3E" stroke-width="1.8"/>
+              <ellipse cx="130" cy="67" rx="38" ry="7" fill="#F3DC92" opacity="0.7"/>
+              <!-- Floating Tea Leaf -->
+              <path d="M195,95 Q215,75 232,88 Q215,108 195,95 Z" fill="#4A735D" opacity="0.85"/>
+              <path d="M195,95 Q213,90 228,88" fill="none" stroke="#FAF7F2" stroke-width="1"/>
+            </svg>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 pt-3 border-t border-[#EFE9DC] text-center">
+            <div>
+              <div class="text-xs text-[#5C6B62]">代表茶種</div>
+              <div class="font-semibold text-sm text-[#1F2A24]">5 大產區</div>
+            </div>
+            <div>
+              <div class="text-xs text-[#5C6B62]">品評標準</div>
+              <div class="font-semibold text-sm text-[#1F2A24]">風味輪圖譜</div>
+            </div>
+            <div>
+              <div class="text-xs text-[#5C6B62]">門市服務</div>
+              <div class="font-semibold text-sm text-[#1F2A24]">現場試茗</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Flavor Wheel Section -->
+  <section id="flavor-wheel" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+      <span class="text-xs font-semibold tracking-widest text-[#B08948] uppercase">TAIWAN TEA FLAVOR WHEEL</span>
+      <h2 class="font-serif-tc text-2xl sm:text-4xl font-bold text-[#1F2A24]">互動式台灣茶風味輪</h2>
+      <p class="text-sm sm:text-base text-[#5C6B62]">
+        參考農業部茶改場「臺灣特色茶風味輪」概念設計。點擊色塊探索「花香、奶甜、山嵐青氣、果韻」等香氣，系統會即時為您推薦最契合的清新茶品。
+      </p>
+    </div>
+
+    <div class="bg-white rounded-3xl border border-[#E5DDD0] p-6 sm:p-10 shadow-sm grid lg:grid-cols-12 gap-8 items-center">
+      <!-- SVG Flavor Wheel -->
+      <div class="lg:col-span-6 flex flex-col items-center">
+        <div class="relative w-full max-w-[440px] aspect-square">
+          <svg id="flavorWheelSvg" viewBox="0 0 440 440" class="w-full h-full select-none">
+            <!-- Wedges injected by JS for precision -->
+          </svg>
+          <!-- Center Reset Button -->
+          <button id="resetWheelBtn" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full bg-[#FAF7F2] border-2 border-[#2E4F3E] shadow-sm flex flex-col items-center justify-center text-center hover:bg-[#EFE9DC] transition-colors cursor-pointer">
+            <span class="font-serif-tc text-sm font-bold text-[#1F2A24]">風味輪</span>
+            <span class="text-[11px] text-[#5C6B62]" id="wheelCenterHint">點擊色塊</span>
+          </button>
+        </div>
+        <p class="text-xs text-[#6B7A71] mt-3">提示：點擊外圈細項香氣或內圈大類，即可篩選對應茶款</p>
+      </div>
+
+      <!-- Flavor Detail & Matched Teas Panel -->
+      <div class="lg:col-span-6 space-y-6">
+        <div id="flavorInfoBox" class="rounded-2xl bg-[#FAF7F2] border border-[#E5DDD0] p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span id="selectedFlavorBadge" class="inline-block px-3 py-0.5 rounded-full text-xs font-semibold bg-[#E6EFE9] text-[#2E4F3E]">
+              全部風味總覽
+            </span>
+            <button id="clearFlavorFilter" class="hidden text-xs text-[#B08948] hover:underline font-medium">
+              重設篩選 ↺
+            </button>
+          </div>
+          <h3 id="selectedFlavorTitle" class="font-serif-tc text-xl font-bold text-[#1F2A24] mb-1.5">
+            從「香氣」開始認識每一泡台灣茶
+          </h3>
+          <p id="selectedFlavorDesc" class="text-sm text-[#4D5B53] leading-relaxed">
+            台灣部分發酵烏龍茶因茶樹品種、海拔氣候與發酵程度不同，呈現出截然不同的香氣光譜。點選左側任一風味區塊，看看哪一款茶最符合您喜歡的口感！
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-semibold tracking-wider text-[#5C6B62] uppercase mb-3">
+            符合此風味的推薦茶款 (<span id="matchedCount">5</span>)
+          </h4>
+          <div id="wheelMatchedList" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Teas Catalog -->
+  <section id="teas" class="py-16 sm:py-20 bg-[#F4EFE6] border-y border-[#E5DDD0]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="space-y-2">
+          <span class="text-xs font-semibold tracking-widest text-[#B08948] uppercase">CURATED SELECTION</span>
+          <h2 class="font-serif-tc text-2xl sm:text-4xl font-bold text-[#1F2A24]">清新茶行 · 五款經典茶品</h2>
+          <p class="text-sm sm:text-base text-[#5C6B62]">點擊任一茶品卡片，可查看完整風味雷達、湯色與沖泡參數。</p>
+        </div>
+
+        <!-- Quick Category Pills -->
+        <div class="flex flex-wrap gap-2" id="quickFilterPills">
+          <button data-filter="all" class="filter-pill active px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#2E4F3E] text-white transition-colors">全部茶款</button>
+          <button data-filter="floral" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#425048] border border-[#D9D0C1] hover:border-[#2E4F3E] transition-colors">清雅花香</button>
+          <button data-filter="creamy" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#425048] border border-[#D9D0C1] hover:border-[#2E4F3E] transition-colors">溫潤奶香</button>
+          <button data-filter="alpine" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#425048] border border-[#D9D0C1] hover:border-[#2E4F3E] transition-colors">高山冷韻</button>
+          <button data-filter="fruity" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#425048] border border-[#D9D0C1] hover:border-[#2E4F3E] transition-colors">蜜果甘甜</button>
+        </div>
+      </div>
+
+      <!-- Tea Cards Grid -->
+      <div id="teaCardsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Altitude & Terroir Comparison -->
+  <section id="terroir" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+      <span class="text-xs font-semibold tracking-widest text-[#B08948] uppercase">TERROIR & ELEVATION</span>
+      <h2 class="font-serif-tc text-2xl sm:text-4xl font-bold text-[#1F2A24]">海拔高度如何塑造茶湯風味？</h2>
+      <p class="text-sm sm:text-base text-[#5C6B62]">
+        在台灣，「一山一味」來自海拔帶來的日夜溫差與雲霧日照比例。海拔越高，茶葉生長越慢、果膠質與胺基酸越豐富，造就清冽甘甜的「山頭氣」。
+      </p>
+    </div>
+
+    <div class="bg-white rounded-3xl border border-[#E5DDD0] p-6 sm:p-8 shadow-sm">
+      <!-- Interactive Mountain Elevation SVG -->
+      <div class="w-full overflow-x-auto pb-2">
+        <svg viewBox="0 0 900 320" class="w-full min-w-[640px] h-auto">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#EBF2ED" />
+              <stop offset="100%" stop-color="#FAF7F2" />
+            </linearGradient>
+            <linearGradient id="mtnGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2E4F3E" stop-opacity="0.88" />
+              <stop offset="100%" stop-color="#5B826D" stop-opacity="0.25" />
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="900" height="320" rx="16" fill="url(#skyGrad)" />
+
+          <!-- Horizontal Altitude Grid Lines -->
+          <line x1="60" y1="60" x2="860" y2="60" stroke="#CBD6CE" stroke-dasharray="4 4" />
+          <text x="16" y="64" font-size="12" fill="#5C6B62">2,200m</text>
+          <line x1="60" y1="125" x2="860" y2="125" stroke="#CBD6CE" stroke-dasharray="4 4" />
+          <text x="16" y="129" font-size="12" fill="#5C6B62">1,600m</text>
+          <line x1="60" y1="190" x2="860" y2="190" stroke="#CBD6CE" stroke-dasharray="4 4" />
+          <text x="16" y="194" font-size="12" fill="#5C6B62">1,000m</text>
+          <line x1="60" y1="255" x2="860" y2="255" stroke="#CBD6CE" stroke-dasharray="4 4" />
+          <text x="24" y="259" font-size="12" fill="#5C6B62">400m</text>
+
+          <!-- Mountain Curve -->
+          <path d="M60,280 C160,270 210,245 270,225 C340,200 390,175 460,155 C540,130 600,110 660,95 C720,80 780,45 860,55 L860,295 L60,295 Z" fill="url(#mtnGrad)" />
+
+          <!-- Interactive Region Nodes -->
+          <!-- 1. 名間 四季春 -->
+          <g class="cursor-pointer" onclick="openTeaModal('sijichun')">
+            <circle cx="165" cy="252" r="9" fill="#6D9B6E" stroke="#fff" stroke-width="2.5" />
+            <text x="165" y="232" text-anchor="middle" font-size="13" font-weight="bold" fill="#1F2A24">四季春</text>
+            <text x="165" y="278" text-anchor="middle" font-size="12" fill="#425048">南投名間 · 200-450m</text>
+          </g>
+
+          <!-- 2. 阿里山金萱 -->
+          <g class="cursor-pointer" onclick="openTeaModal('jinxuan')">
+            <circle cx="345" cy="190" r="9" fill="#D4A64A" stroke="#fff" stroke-width="2.5" />
+            <text x="345" y="168" text-anchor="middle" font-size="13" font-weight="bold" fill="#1F2A24">阿里山金萱</text>
+            <text x="345" y="216" text-anchor="middle" font-size="12" fill="#425048">嘉義阿里山 · 1,000-1,300m</text>
+          </g>
+
+          <!-- 3. 阿里山烏龍 -->
+          <g class="cursor-pointer" onclick="openTeaModal('alishan-oolong')">
+            <circle cx="510" cy="146" r="9" fill="#4A735D" stroke="#fff" stroke-width="2.5" />
+            <text x="510" y="124" text-anchor="middle" font-size="13" font-weight="bold" fill="#1F2A24">阿里山烏龍</text>
+            <text x="510" y="172" text-anchor="middle" font-size="12" fill="#425048">嘉義石棹/樂野 · 1,200-1,600m</text>
+          </g>
+
+          <!-- 4. 杉林溪烏龍 -->
+          <g class="cursor-pointer" onclick="openTeaModal('shanlinxi')">
+            <circle cx="655" cy="108" r="9" fill="#2E4F3E" stroke="#fff" stroke-width="2.5" />
+            <text x="655" y="86" text-anchor="middle" font-size="13" font-weight="bold" fill="#1F2A24">杉林溪烏龍</text>
+            <text x="655" y="134" text-anchor="middle" font-size="12" fill="#425048">南投竹山 · 1,600-1,800m</text>
+          </g>
+
+          <!-- 5. 梨山烏龍 -->
+          <g class="cursor-pointer" onclick="openTeaModal('lishan')">
+            <circle cx="805" cy="60" r="10" fill="#B08948" stroke="#fff" stroke-width="2.5" />
+            <text x="805" y="38" text-anchor="middle" font-size="13" font-weight="bold" fill="#1F2A24">梨山烏龍</text>
+            <text x="805" y="86" text-anchor="middle" font-size="12" fill="#425048">台中和平 · 2,000-2,400m+</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-4 mt-6 pt-6 border-t border-[#EFE9DC] text-sm">
+        <div class="p-4 rounded-2xl bg-[#FAF7F2]">
+          <div class="font-semibold text-[#2E4F3E] mb-1">低至中海拔（200–800m）</div>
+          <p class="text-[#5C6B62] text-xs leading-relaxed">日照充足，茶葉香氣直接奔放、花香濃郁（如四季春），茶湯清爽利口，適合日常熱泡與冷泡。</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-[#FAF7F2]">
+          <div class="font-semibold text-[#2E4F3E] mb-1">中高海拔（1,000–1,600m）</div>
+          <p class="text-[#5C6B62] text-xs leading-relaxed">午後常起山嵐雲霧，茶湯兼具花香與甜潤奶韻（如阿里山金萱、阿里山烏龍），口感飽滿圓滑。</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-[#FAF7F2]">
+          <div class="font-semibold text-[#2E4F3E] mb-1">高冷茶區（1,600–2,400m+）</div>
+          <p class="text-[#5C6B62] text-xs leading-relaxed">低溫多霧、葉肉肥厚，苦澀物質少而果膠質豐厚（如杉林溪、梨山），喉韻綿長且極為耐泡。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Brewing Timer & Guide -->
+  <section id="brewing" class="py-16 sm:py-20 bg-[#2E4F3E] text-[#FAF7F2]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="grid md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-6 space-y-4">
+          <span class="text-xs font-semibold tracking-widest text-[#E8C96D] uppercase">BREWING ASSISTANT</span>
+          <h2 class="font-serif-tc text-2xl sm:text-3xl font-bold">清新泡茶小幫手</h2>
+          <p class="text-sm text-[#D7E2DB] leading-relaxed">
+            手邊剛買了清新茶行的好茶嗎？選擇您的茶款與沖泡方式，立即獲得黃金水溫與投茶比例，並可使用內建計時器精準掌握出湯秒數。
+          </p>
+
+          <div class="space-y-3 pt-2">
+            <div>
+              <label for="brewTeaSelect" class="block text-xs text-[#C7D6CD] mb-1">選擇茶品</label>
+              <select id="brewTeaSelect" class="w-full rounded-xl bg-[#233D30] border border-[#4A735D] px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#E8C96D]">
+                <!-- Populated by JS -->
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <button id="modeHotBtn" class="brew-mode-btn py-2.5 rounded-xl text-sm font-medium bg-[#E8C96D] text-[#1F2A24] transition-colors">熱泡（功夫茶）</button>
+              <button id="modeColdBtn" class="brew-mode-btn py-2.5 rounded-xl text-sm font-medium bg-[#233D30] text-[#D7E2DB] border border-[#4A735D] hover:border-[#E8C96D] transition-colors">冷泡（隨身瓶）</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-6 bg-[#233D30] border border-[#4A735D] rounded-3xl p-6 sm:p-8 space-y-5">
+          <div class="grid grid-cols-3 gap-3 text-center border-b border-[#3A5E4B] pb-4">
+            <div>
+              <div class="text-xs text-[#B5C9BD]">建議水溫</div>
+              <div id="brewTemp" class="text-lg font-bold text-[#E8C96D] mt-0.5">95°C</div>
+            </div>
+            <div>
+              <div class="text-xs text-[#B5C9BD]">茶水比例</div>
+              <div id="brewRatio" class="text-lg font-bold text-white mt-0.5">6g : 150ml</div>
+            </div>
+            <div>
+              <div class="text-xs text-[#B5C9BD]">建議時間</div>
+              <div id="brewDurationText" class="text-lg font-bold text-white mt-0.5">55 秒</div>
+            </div>
+          </div>
+
+          <!-- Hot Brew Infusion Selector + Timer -->
+          <div id="hotTimerBox" class="text-center space-y-4">
+            <div class="flex justify-center gap-2">
+              <button data-infusion="1" class="infusion-btn px-3 py-1 rounded-full text-xs font-medium bg-[#E8C96D] text-[#1F2A24]">第一泡</button>
+              <button data-infusion="2" class="infusion-btn px-3 py-1 rounded-full text-xs font-medium bg-[#2E4F3E] text-[#D7E2DB]">第二泡</button>
+              <button data-infusion="3" class="infusion-btn px-3 py-1 rounded-full text-xs font-medium bg-[#2E4F3E] text-[#D7E2DB]">第三泡</button>
+            </div>
+            <div id="timerDisplay" class="font-mono text-5xl font-bold tracking-wider text-white tabular-nums">00:55</div>
+            <div class="flex justify-center gap-3">
+              <button id="timerToggleBtn" class="px-6 py-2.5 rounded-full bg-[#E8C96D] text-[#1F2A24] font-semibold text-sm hover:bg-[#F0D683] transition-colors">開始計時</button>
+              <button id="timerResetBtn" class="px-5 py-2.5 rounded-full bg-[#2E4F3E] text-white text-sm hover:bg-[#3A5E4B] transition-colors">重設</button>
+            </div>
+          </div>
+
+          <!-- Cold Brew Tip Box -->
+          <div id="coldInfoBox" class="hidden text-center py-4 space-y-2">
+            <div class="text-2xl font-serif-tc font-bold text-[#E8C96D]">冷藏靜置 6–8 小時</div>
+            <p class="text-xs text-[#C7D6CD] leading-relaxed">
+              將 6g 原葉茶放入 600ml 常溫礦泉水瓶中，直接放入冰箱冷藏 6 至 8 小時即可飲用。低溫萃取能大幅降低兒茶素苦澀，保留最大甜度與花果清香。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Store Info Footer -->
+  <section id="visit" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="bg-white rounded-3xl border border-[#E5DDD0] overflow-hidden shadow-sm grid md:grid-cols-12">
+      <div class="md:col-span-7 p-8 sm:p-10 space-y-6">
+        <div class="space-y-2">
+          <span class="text-xs font-semibold tracking-widest text-[#B08948] uppercase">VISIT CHINGSING TEA</span>
+          <h2 class="font-serif-tc text-2xl sm:text-3xl font-bold text-[#1F2A24]">林口清新茶行 · 歡迎來店奉茶</h2>
+          <p class="text-sm text-[#5C6B62] leading-relaxed">
+            我們深耕新北市林口區，用心挑選來自南投名間、杉林溪、嘉義阿里山與台中梨山等台灣優質茶區的好茶。無論是自家日常品飲、長輩送禮或年節禮盒搭配，都歡迎親自來店裡坐坐，讓我們為您現泡一杯好茶。
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4 pt-2 text-sm">
+          <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-[#EFE9DC] space-y-1">
+            <div class="text-xs text-[#8C7A5B] font-semibold">門市地址</div>
+            <div class="font-medium text-[#1F2A24]">新北市林口區公園路 58 號 1 樓</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-[#EFE9DC] space-y-1">
+            <div class="text-xs text-[#8C7A5B] font-semibold">聯絡電話</div>
+            <div class="font-medium text-[#1F2A24]">(02) 2600-2977</div>
+            <div class="text-xs text-[#5C6B62]">手機：0928-218-448</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="https://www.google.com/maps/place/%E6%B8%85%E6%96%B0%E8%8C%B6%E8%A1%8C/data=!4m2!3m1!1s0x3442a7271af12f55:0xc11c3d5bebf54808" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2E4F3E] text-white text-sm font-medium hover:bg-[#233D30] transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Google 地圖導航
+          </a>
+          <a href="https://www.facebook.com/p/%E6%9E%97%E5%8F%A3%E6%B8%85%E6%96%B0%E8%8C%B6%E8%A1%8C-100057357195086/" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-[#D4C9B8] text-[#1F2A24] text-sm font-medium hover:border-[#2E4F3E] hover:text-[#2E4F3E] transition-colors">
+            Facebook 粉絲專頁
+          </a>
+        </div>
+      </div>
+
+      <!-- Store Card Visual Panel -->
+      <div class="md:col-span-5 bg-[#EFE9DC] p-8 flex flex-col justify-between border-t md:border-t-0 md:border-l border-[#E5DDD0]">
+        <div class="space-y-4">
+          <div class="font-serif-tc text-lg font-bold text-[#1F2A24]">品茗與訂購服務</div>
+          <ul class="space-y-2.5 text-sm text-[#425048]">
+            <li class="flex items-start gap-2">
+              <span class="text-[#2E4F3E] font-bold">✓</span>
+              <span>店內提供免費現場試茶，依口味推薦合適茶款</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#2E4F3E] font-bold">✓</span>
+              <span>散裝秤重、四兩真空包裝、精緻雙罐禮盒</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-[#2E4F3E] font-bold">✓</span>
+              <span>歡迎電話或 Facebook 私訊詢問當季春茶、冬茶現貨</span>
+            </li>
+          </ul>
+        </div>
+        <div class="mt-8 pt-4 border-t border-[#DDD3C2] text-xs text-[#6B7A71]">
+          貼心提醒：來店前可先致電 (02) 2600-2977 確認當日營業時間。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-[#E5DDD0] py-8 text-center text-xs text-[#6B7A71]">
+    <p>© 清新茶行 Chingsing Tea Shop · 新北市林口區公園路 58 號 1 樓</p>
+  </footer>
+
+  <!-- Tea Detail Modal -->
+  <div id="teaModal" class="hidden fixed inset-0 z-50 bg-[#1F2A24]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-[#E5DDD0] shadow-2xl p-6 sm:p-8 relative">
+      <button id="closeModalBtn" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-[#FAF7F2] hover:bg-[#EFE9DC] flex items-center justify-center text-[#1F2A24] transition-colors" aria-label="關閉">
+        ✕
+      </button>
+      <div id="modalBody">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. Tea Catalog Data (5 Signature Teas)
+    // ==========================================
+    const TEAS = [
+      {
+        id: 'sijichun',
+        name: '四季春',
+        enName: 'Si Ji Chun Oolong',
+        region: '南投縣名間鄉',
+        altitude: '200 – 450 公尺',
+        altitudeNum: 350,
+        fermentation: '輕發酵（約 15–20%）· 生茶',
+        liquorColor: '#D6E29C',
+        liquorName: '蜜綠清澈',
+        categories: ['floral', 'alpine'],
+        wheelTags: ['jasmine', 'gardenia', 'grass', 'crisp'],
+        flavorKeywords: ['梔子花香', '玉蘭花韻', '鮮爽青氣', '清甜不澀'],
+        shortDesc: '香氣高揚奔放，帶有濃郁的野花與梔子花香，茶湯清爽甘甜，熱泡冷泡皆宜。',
+        fullDesc: '四季春生命力強、一年四季皆能採收，尤以春冬兩季品質最為出色。茶湯入口即能感受到鮮明的玉蘭與梔子花香氣，尾韻帶有自然的青草鮮爽感，沒有高山茶的厚重門檻，是許多人家中天天必備的日常好茶。',
+        metrics: { floral: 95, sweetness: 78, alpine: 60, body: 62, aftertaste: 76 },
+        brew: { temp: '90–95°C', ratio: '6g : 150ml', sec1: 50, sec2: 40, sec3: 55 }
+      },
+      {
+        id: 'jinxuan',
+        name: '阿里山金萱',
+        enName: 'Alishan Jin Xuan (TTES #12)',
+        region: '嘉義縣阿里山茶區',
+        altitude: '1,000 – 1,300 公尺',
+        altitudeNum: 1150,
+        fermentation: '輕發酵（約 18–22%）· 清香型',
+        liquorColor: '#EAD07A',
+        liquorName: '金黃透亮',
+        categories: ['creamy', 'floral'],
+        wheelTags: ['milk', 'osmanthus', 'honey'],
+        flavorKeywords: ['天然奶香', '桂花甜韻', '圓潤滑順', '溫和不傷胃'],
+        shortDesc: '台茶 12 號在阿里山雲霧滋養下，散發獨有的淡雅牛奶糖與桂花香，滑順圓潤。',
+        fullDesc: '金萱茶正式名稱為「台茶 12 號」，種植於阿里山中高海拔坡地後，不僅保留了品種獨有的淡淡天然奶香，更增添了高山茶特有的清甜桂花韻。茶湯質地柔順、不苦不澀，無論是剛接觸台灣茶的新手或喜愛柔和口感的茶友都非常適合。',
+        metrics: { floral: 75, sweetness: 90, alpine: 72, body: 82, aftertaste: 80 },
+        brew: { temp: '92–95°C', ratio: '6g : 150ml', sec1: 55, sec2: 45, sec3: 60 }
+      },
+      {
+        id: 'alishan-oolong',
+        name: '阿里山烏龍茶',
+        enName: 'Alishan High Mountain Oolong',
+        region: '嘉義縣阿里山（石棹、樂野）',
+        altitude: '1,200 – 1,600 公尺',
+        altitudeNum: 1400,
+        fermentation: '輕發酵（約 20%）· 青心烏龍',
+        liquorColor: '#E5DA77',
+        liquorName: '蜜黃明亮',
+        categories: ['floral', 'alpine', 'fruity'],
+        wheelTags: ['orchid', 'crisp', 'honey'],
+        flavorKeywords: ['幽雅蘭花香', '山嵐清甜', '甘醇生津', '經典高山韻'],
+        shortDesc: '日夜溫差大孕育厚實葉肉，入口蘭花清香伴隨甘醇水甜，台灣高山茶經典首選。',
+        fullDesc: '選用正統青心烏龍品種，生長於終年雲霧繚繞的阿里山茶區。午後山嵐遮蔽強光，使茶葉累積豐富胺基酸與茶氨酸。沖泡後散發清雅蘭花香，茶湯甘醇飽滿、喝完兩頰生津，是送禮與自飲最穩妥的經典代表。',
+        metrics: { floral: 88, sweetness: 86, alpine: 84, body: 80, aftertaste: 88 },
+        brew: { temp: '95°C', ratio: '6g : 150ml', sec1: 55, sec2: 45, sec3: 60 }
+      },
+      {
+        id: 'shanlinxi',
+        name: '杉林溪烏龍',
+        enName: 'Shanlinxi High Mountain Oolong',
+        region: '南投縣竹山鎮杉林溪',
+        altitude: '1,600 – 1,800 公尺',
+        altitudeNum: 1700,
+        fermentation: '輕發酵（約 20–25%）· 清香型',
+        liquorColor: '#DCE283',
+        liquorName: '金黃微綠油亮',
+        categories: ['alpine', 'floral'],
+        wheelTags: ['bamboo', 'crisp', 'orchid'],
+        flavorKeywords: ['杉木竹林香', '冷冽山頭氣', '膠質飽滿', '喉韻悠長'],
+        shortDesc: '鄰近原始杉木林，蘊含獨特竹葉與杉木清氣，口感鮮活清冽、喉韻深沉。',
+        fullDesc: '杉林溪茶區被原始森林與溪流環繞，濕度高且氣溫涼爽。這裡產出的烏龍茶帶有極具辨識度的「山林竹葉清香」與冷冽山頭氣，茶湯入口鮮活俐落，吞嚥後喉頭回甘明顯，耐泡度可達六至七泡以上。',
+        metrics: { floral: 82, sweetness: 84, alpine: 94, body: 86, aftertaste: 92 },
+        brew: { temp: '95–98°C', ratio: '6g : 150ml', sec1: 60, sec2: 50, sec3: 65 }
+      },
+      {
+        id: 'lishan',
+        name: '梨山烏龍茶',
+        enName: 'Lishan High Mountain Oolong',
+        region: '台中市和平區梨山茶區',
+        altitude: '2,000 – 2,400+ 公尺',
+        altitudeNum: 2200,
+        fermentation: '輕發酵（約 18–22%）· 高冷清香',
+        liquorColor: '#E3E58E',
+        liquorName: '蜜綠顯黃晶瑩',
+        categories: ['alpine', 'fruity'],
+        wheelTags: ['pear', 'citrus', 'crisp', 'honey'],
+        flavorKeywords: ['冷冽果香', '水梨甜韻', '極致山頭氣', '絲滑回甘'],
+        shortDesc: '高冷環境慢生慢長，果膠質極為豐厚，散發清雅梨果香與極致山頭冷韻。',
+        fullDesc: '梨山是台灣最具代表性的高冷茶區，冬季甚至偶有霜雪。極端溫差讓茶芽肥厚柔軟、幾乎不帶苦澀。沖泡時滿室生香，茶湯如山泉水般絲滑細緻，隱約帶有水梨與白桃的冷冽果韻，餘韻綿延許久，是老饕心中的夢幻逸品。',
+        metrics: { floral: 85, sweetness: 95, alpine: 98, body: 92, aftertaste: 97 },
+        brew: { temp: '95–98°C', ratio: '6g : 150ml', sec1: 60, sec2: 50, sec3: 65 }
+      }
+    ];
+
+    // ==========================================
+    // 2. Flavor Wheel Structure (SVG Sunburst)
+    // ==========================================
+    const WHEEL_CATEGORIES = [
+      {
+        id: 'floral',
+        label: '花香調',
+        color: '#6E9A7A',
+        desc: '輕發酵台灣烏龍茶最具代表性的靈魂香氣，清雅奔放、層次細膩。',
+        sub: [
+          { id: 'gardenia', label: '梔子花', color: '#86B091', desc: '濃郁鮮明、帶甜感的白花芬芳，是四季春最迷人的標誌。' },
+          { id: 'jasmine', label: '玉蘭花', color: '#99BE9F', desc: '清揚撲鼻的台灣白花香，熱聞與冷香皆有出色表現。' },
+          { id: 'orchid', label: '幽雅蘭花', color: '#ABD0B2', desc: '高海拔青心烏龍特有的細緻蘭香，內斂而不張揚。' }
+        ]
+      },
+      {
+        id: 'creamy',
+        label: '奶甜蜜韻',
+        color: '#C99E5C',
+        desc: '受品種與高山胺基酸影響，茶湯呈現圓潤、滑順、如蜜糖般的甜感。',
+        sub: [
+          { id: 'milk', label: '天然奶香', color: '#D8B477', desc: '台茶 12 號金萱獨有的溫潤奶糖香氣，柔順不刺激。' },
+          { id: 'osmanthus', label: '桂花香', color: '#E2C38E', desc: '中高海拔金萱常見的細碎甜花香，與奶香交織出層次。' },
+          { id: 'honey', label: '蔗糖蜜甜', color: '#EBD3A7', desc: '優質高山茶特有的甘甜底蘊，入口生津、無苦澀感。' }
+        ]
+      },
+      {
+        id: 'alpine',
+        label: '山嵐青氣',
+        color: '#3B644F',
+        desc: '來自山林濕氣、杉木與低溫環境的「山頭氣」，帶來清涼透徹的喉韻。',
+        sub: [
+          { id: 'crisp', label: '冷冽山頭氣', color: '#4E7B64', desc: '高海拔茶湯獨有的清涼透徹感，飲後口腔清新甘爽。' },
+          { id: 'bamboo', label: '竹葉杉木', color: '#619077', desc: '杉林溪一帶鄰近森林的標誌性草木清香，沉穩耐喝。' },
+          { id: 'grass', label: '鮮爽青草', color: '#78A48C', desc: '生氣蓬勃的鮮嫩植物氣息，帶來清爽解膩的暢快感。' }
+        ]
+      },
+      {
+        id: 'fruity',
+        label: '果韻清甜',
+        color: '#B87856',
+        desc: '高冷茶區慢生累積的豐富果膠與芳香物質，轉化為優雅果香。',
+        sub: [
+          { id: 'pear', label: '清雅梨香', color: '#C98F70', desc: '梨山高冷烏龍最令人著迷的冷冽水梨、白桃清甜果香。' },
+          { id: 'citrus', label: '淡雅柑橘', color: '#D9A78C', desc: '茶湯微涼後浮現的明亮果酸甜韻，提升整體鮮活度。' }
+        ]
+      }
+    ];
+
+    let activeWheelId = null;
+
+    // SVG Arc Math Helper
+    function polarToCartesian(cx, cy, r, angleDeg) {
+      const rad = (angleDeg - 90) * Math.PI / 180;
+      return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+    }
+
+    function createWedgePath(cx, cy, rInner, rOuter, startAngle, endAngle) {
+      const p1 = polarToCartesian(cx, cy, rOuter, startAngle);
+      const p2 = polarToCartesian(cx, cy, rOuter, endAngle);
+      const p3 = polarToCartesian(cx, cy, rInner, endAngle);
+      const p4 = polarToCartesian(cx, cy, rInner, startAngle);
+      const largeArc = endAngle - startAngle <= 180 ? 0 : 1;
+      return [
+        `M ${p1.x} ${p1.y}`,
+        `A ${rOuter} ${rOuter} 0 ${largeArc} 1 ${p2.x} ${p2.y}`,
+        `L ${p3.x} ${p3.y}`,
+        `A ${rInner} ${rInner} 0 ${largeArc} 0 ${p4.x} ${p4.y}`,
+        'Z'
+      ].join(' ');
+    }
+
+    function renderFlavorWheel() {
+      const svg = document.getElementById('flavorWheelSvg');
+      svg.innerHTML = '';
+      const cx = 220, cy = 220;
+      const totalSub = WHEEL_CATEGORIES.reduce((acc, c) => acc + c.sub.length, 0);
+      let currentAngle = 0;
+
+      WHEEL_CATEGORIES.forEach(cat => {
+        const catSpan = (cat.sub.length / totalSub) * 360;
+        const catStart = currentAngle;
+        const catEnd = currentAngle + catSpan;
+
+        // Inner ring wedge
+        const innerPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        innerPath.setAttribute('d', createWedgePath(cx, cy, 56, 126, catStart + 0.8, catEnd - 0.8));
+        innerPath.setAttribute('fill', cat.color);
+        innerPath.setAttribute('class', 'wheel-wedge');
+        innerPath.dataset.id = cat.id;
+        innerPath.addEventListener('click', () => selectWheelItem(cat.id, 'cat', cat));
+        svg.appendChild(innerPath);
+
+        // Inner label
+        const midAngle = (catStart + catEnd) / 2;
+        const labelPos = polarToCartesian(cx, cy, 92, midAngle);
+        const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        text.setAttribute('x', labelPos.x);
+        text.setAttribute('y', labelPos.y);
+        text.setAttribute('text-anchor', 'middle');
+        text.setAttribute('dominant-baseline', 'middle');
+        text.setAttribute('fill', '#FFFFFF');
+        text.setAttribute('font-size', '13');
+        text.setAttribute('font-weight', '700');
+        text.setAttribute('pointer-events', 'none');
+        text.textContent = cat.label;
+        svg.appendChild(text);
+
+        // Outer sub wedges
+        let subAngle = catStart;
+        const subSpan = catSpan / cat.sub.length;
+        cat.sub.forEach(sub => {
+          const sStart = subAngle;
+          const sEnd = subAngle + subSpan;
+
+          const outerPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          outerPath.setAttribute('d', createWedgePath(cx, cy, 130, 206, sStart + 0.8, sEnd - 0.8));
+          outerPath.setAttribute('fill', sub.color);
+          outerPath.setAttribute('class', 'wheel-wedge');
+          outerPath.dataset.id = sub.id;
+          outerPath.addEventListener('click', () => selectWheelItem(sub.id, 'sub', sub, cat));
+          svg.appendChild(outerPath);
+
+          const sMid = (sStart + sEnd) / 2;
+          const sPos = polarToCartesian(cx, cy, 168, sMid);
+          const sText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          sText.setAttribute('x', sPos.x);
+          sText.setAttribute('y', sPos.y);
+          sText.setAttribute('text-anchor', 'middle');
+          sText.setAttribute('dominant-baseline', 'middle');
+          sText.setAttribute('fill', '#1F2A24');
+          sText.setAttribute('font-size', '12');
+          sText.setAttribute('font-weight', '600');
+          sText.setAttribute('pointer-events', 'none');
+          sText.textContent = sub.label;
+          svg.appendChild(sText);
+
+          subAngle += subSpan;
+        });
+
+        currentAngle += catSpan;
+      });
+    }
+
+    function selectWheelItem(id, type, item, parentCat = null) {
+      if (activeWheelId === id) {
+        resetWheel();
+        return;
+      }
+      activeWheelId = id;
+
+      // Update SVG active/dimmed states
+      document.querySelectorAll('.wheel-wedge').forEach(el => {
+        if (el.dataset.id === id) {
+          el.classList.add('active');
+          el.classList.remove('dimmed');
+        } else {
+          el.classList.remove('active');
+          el.classList.add('dimmed');
+        }
+      });
+
+      document.getElementById('wheelCenterHint').textContent = '點擊重設';
+      document.getElementById('clearFlavorFilter').classList.remove('hidden');
+      document.getElementById('selectedFlavorBadge').textContent = parentCat ? `${parentCat.label} · 細項風味` : '大類風味';
+      document.getElementById('selectedFlavorTitle').textContent = item.label;
+      document.getElementById('selectedFlavorDesc').textContent = item.desc;
+
+      const matched = TEAS.filter(t =>
+        type === 'cat' ? t.categories.includes(id) : t.wheelTags.includes(id)
+      );
+      renderMatchedWheelTeas(matched);
+    }
+
+    function resetWheel() {
+      activeWheelId = null;
+      document.querySelectorAll('.wheel-wedge').forEach(el => {
+        el.classList.remove('active', 'dimmed');
+      });
+      document.getElementById('wheelCenterHint').textContent = '點擊色塊';
+      document.getElementById('clearFlavorFilter').classList.add('hidden');
+      document.getElementById('selectedFlavorBadge').textContent = '全部風味總覽';
+      document.getElementById('selectedFlavorTitle').textContent = '從「香氣」開始認識每一泡台灣茶';
+      document.getElementById('selectedFlavorDesc').textContent =
+        '台灣部分發酵烏龍茶因茶樹品種、海拔氣候與發酵程度不同，呈現出截然不同的香氣光譜。點選左側任一風味區塊，看看哪一款茶最符合您喜歡的口感！';
+      renderMatchedWheelTeas(TEAS);
+    }
+
+    function renderMatchedWheelTeas(list) {
+      document.getElementById('matchedCount').textContent = list.length;
+      const container = document.getElementById('wheelMatchedList');
+      container.innerHTML = list.map(t => `
+        <div onclick="openTeaModal('${t.id}')" class="cursor-pointer flex items-center justify-between gap-4 p-3.5 rounded-2xl border border-[#E5DDD0] bg-white hover:border-[#2E4F3E] transition-colors">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-8 h-8 rounded-full shrink-0 border border-[#D4C9B8]" style="background-color: ${t.liquorColor}" title="茶湯色澤：${t.liquorName}"></span>
+            <div class="min-w-0">
+              <div class="font-serif-tc font-bold text-[#1F2A24] text-sm truncate">${t.name} <span class="text-xs font-normal text-[#5C6B62]">· ${t.altitude}</span></div>
+              <div class="text-xs text-[#5C6B62] truncate">${t.flavorKeywords.join(' / ')}</div>
+            </div>
+          </div>
+          <span class="text-xs font-medium text-[#2E4F3E] shrink-0">查看詳情 →</span>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('resetWheelBtn').addEventListener('click', resetWheel);
+    document.getElementById('clearFlavorFilter').addEventListener('click', resetWheel);
+
+    // ==========================================
+    // 3. Tea Cards Grid & Quick Filter
+    // ==========================================
+    function renderTeaCards(filter = 'all') {
+      const grid = document.getElementById('teaCardsGrid');
+      const filtered = filter === 'all' ? TEAS : TEAS.filter(t => t.categories.includes(filter));
+
+      grid.innerHTML = filtered.map(tea => `
+        <article onclick="openTeaModal('${tea.id}')" class="tea-card cursor-pointer bg-white rounded-3xl border border-[#E5DDD0] p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div>
+                <span class="inline-block text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#EBF2ED] text-[#2E4F3E] mb-2">
+                  海拔 ${tea.altitude}
+                </span>
+                <h3 class="font-serif-tc text-xl font-bold text-[#1F2A24]">${tea.name}</h3>
+                <p class="text-xs text-[#6B7A71]">${tea.region}</p>
+              </div>
+              <div class="flex flex-col items-center shrink-0" title="茶湯色澤：${tea.liquorName}">
+                <div class="w-10 h-10 rounded-full border-2 border-white shadow-inner ring-1 ring-[#D9D0C1]" style="background-color: ${tea.liquorColor}"></div>
+                <span class="text-[11px] text-[#6B7A71] mt-1">${tea.liquorName}</span>
+              </div>
+            </div>
+
+            <p class="text-sm text-[#4D5B53] leading-relaxed mb-4">${tea.shortDesc}</p>
+
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              ${tea.flavorKeywords.map(k => `<span class="text-xs px-2.5 py-1 rounded-md bg-[#FAF7F2] border border-[#EAE2D6] text-[#425048]">${k}</span>`).join('')}
+            </div>
+          </div>
+
+          <!-- Mini Sensory Bars -->
+          <div class="pt-4 border-t border-[#EFE9DC] space-y-2 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="w-14 text-[#5C6B62]">花果香</span>
+              <div class="flex-1 h-1.5 bg-[#EFE9DC] rounded-full overflow-hidden">
+                <div class="h-full bg-[#6E9A7A] rounded-full" style="width: ${tea.metrics.floral}%"></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-14 text-[#5C6B62]">山頭氣</span>
+              <div class="flex-1 h-1.5 bg-[#EFE9DC] rounded-full overflow-hidden">
+                <div class="h-full bg-[#2E4F3E] rounded-full" style="width: ${tea.metrics.alpine}%"></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-14 text-[#5C6B62]">回甘度</span>
+              <div class="flex-1 h-1.5 bg-[#EFE9DC] rounded-full overflow-hidden">
+                <div class="h-full bg-[#B08948] rounded-full" style="width: ${tea.metrics.aftertaste}%"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach(b => {
+          b.classList.remove('active', 'bg-[#2E4F3E]', 'text-white');
+          b.classList.add('bg-white', 'text-[#425048]', 'border', 'border-[#D9D0C1]');
+        });
+        btn.classList.add('active', 'bg-[#2E4F3E]', 'text-white');
+        btn.classList.remove('bg-white', 'text-[#425048]', 'border', 'border-[#D9D0C1]');
+        renderTeaCards(btn.dataset.filter);
+      });
+    });
+
+    // ==========================================
+    // 4. Tea Detail Modal
+    // ==========================================
+    function openTeaModal(teaId) {
+      const tea = TEAS.find(t => t.id === teaId);
+      if (!tea) return;
+
+      const modalBody = document.getElementById('modalBody');
+      modalBody.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl border border-[#D4C9B8] shrink-0 shadow-inner" style="background-color: ${tea.liquorColor}"></div>
+            <div>
+              <div class="text-xs font-semibold tracking-wider text-[#B08948] uppercase">${tea.enName}</div>
+              <h3 class="font-serif-tc text-2xl sm:text-3xl font-bold text-[#1F2A24]">${tea.name}</h3>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EFE9DC]">
+              <div class="text-[#6B7A71]">產區</div>
+              <div class="font-semibold text-[#1F2A24] mt-0.5">${tea.region}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EFE9DC]">
+              <div class="text-[#6B7A71]">海拔</div>
+              <div class="font-semibold text-[#1F2A24] mt-0.5">${tea.altitude}</div>
+            </div>
+            <div class="col-span-2 sm:col-span-1 p-3 rounded-xl bg-[#FAF7F2] border border-[#EFE9DC]">
+              <div class="text-[#6B7A71]">工藝與湯色</div>
+              <div class="font-semibold text-[#1F2A24] mt-0.5">${tea.liquorName}</div>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-sm font-bold text-[#1F2A24] mb-1.5">風味品評誌</h4>
+            <p class="text-sm text-[#425048] leading-relaxed">${tea.fullDesc}</p>
+          </div>
+
+          <div class="bg-[#FAF7F2] rounded-2xl p-4 border border-[#EFE9DC] space-y-2.5">
+            <div class="text-xs font-semibold text-[#5C6B62]">五維風味強度</div>
+            ${[
+              ['花果香氣', tea.metrics.floral, '#6E9A7A'],
+              ['甜潤滑順', tea.metrics.sweetness, '#C99E5C'],
+              ['山頭冷韻', tea.metrics.alpine, '#2E4F3E'],
+              ['茶湯厚度', tea.metrics.body, '#4A735D'],
+              ['回甘持久', tea.metrics.aftertaste, '#B08948']
+            ].map(([label, val, color]) => `
+              <div class="flex items-center gap-3 text-xs">
+                <span class="w-16 text-[#425048]">${label}</span>
+                <div class="flex-1 h-2 bg-[#E5DDD0] rounded-full overflow-hidden">
+                  <div class="h-full rounded-full" style="width:${val}%; background-color:${color}"></div>
+                </div>
+                <span class="w-8 text-right font-mono text-[#5C6B62]">${val}</span>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#EFE9DC]">
+            <div class="text-xs text-[#5C6B62]">
+              熱泡建議：<strong class="text-[#1F2A24]">${tea.brew.temp}</strong> · ${tea.brew.ratio} · 首泡 ${tea.brew.sec1} 秒
+            </div>
+            <button onclick="jumpToBrew('${tea.id}')" class="px-4 py-2 rounded-full bg-[#2E4F3E] text-white text-xs font-medium hover:bg-[#233D30] transition-colors">
+              帶入沖泡計時器 →
+            </button>
+          </div>
+        </div>
+      `;
+      document.getElementById('teaModal').classList.remove('hidden');
+    }
+
+    function closeTeaModal() {
+      document.getElementById('teaModal').classList.add('hidden');
+    }
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeTeaModal);
+    document.getElementById('teaModal').addEventListener('click', (e) => {
+      if (e.target.id === 'teaModal') closeTeaModal();
+    });
+
+    function jumpToBrew(teaId) {
+      closeTeaModal();
+      document.getElementById('brewTeaSelect').value = teaId;
+      updateBrewSettings();
+      document.getElementById('brewing').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 5. Brewing Timer Logic
+    // ==========================================
+    let brewMode = 'hot';
+    let currentInfusion = 1;
+    let remainingSec = 55;
+    let timerInterval = null;
+
+    function initBrewSelect() {
+      const sel = document.getElementById('brewTeaSelect');
+      sel.innerHTML = TEAS.map(t => `<option value="${t.id}">${t.name}（${t.altitude}）</option>`).join('');
+      sel.addEventListener('change', updateBrewSettings);
+    }
+
+    function updateBrewSettings() {
+      stopTimer();
+      const tea = TEAS.find(t => t.id === document.getElementById('brewTeaSelect').value) || TEAS[0];
+      if (brewMode === 'hot') {
+        document.getElementById('hotTimerBox').classList.remove('hidden');
+        document.getElementById('coldInfoBox').classList.add('hidden');
+        document.getElementById('brewTemp').textContent = tea.brew.temp;
+        document.getElementById('brewRatio').textContent = tea.brew.ratio;
+        const sec = currentInfusion === 1 ? tea.brew.sec1 : currentInfusion === 2 ? tea.brew.sec2 : tea.brew.sec3;
+        remainingSec = sec;
+        document.getElementById('brewDurationText').textContent = `${sec} 秒`;
+        renderTimerDisplay();
+      } else {
+        document.getElementById('hotTimerBox').classList.add('hidden');
+        document.getElementById('coldInfoBox').classList.remove('hidden');
+        document.getElementById('brewTemp').textContent = '常溫 / 冷藏';
+        document.getElementById('brewRatio').textContent = '6g : 600ml';
+        document.getElementById('brewDurationText').textContent = '6–8 小時';
+      }
+    }
+
+    function renderTimerDisplay() {
+      const m = String(Math.floor(remainingSec / 60)).padStart(2, '0');
+      const s = String(remainingSec % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      document.getElementById('timerToggleBtn').textContent = '開始計時';
+    }
+
+    document.getElementById('timerToggleBtn').addEventListener('click', () => {
+      if (timerInterval) {
+        stopTimer();
+        return;
+      }
+      if (remainingSec <= 0) updateBrewSettings();
+      document.getElementById('timerToggleBtn').textContent = '暫停計時';
+      timerInterval = setInterval(() => {
+        remainingSec--;
+        renderTimerDisplay();
+        if (remainingSec <= 0) {
+          stopTimer();
+          document.getElementById('timerDisplay').textContent = '出湯完成！';
+        }
+      }, 1000);
+    });
+
+    document.getElementById('timerResetBtn').addEventListener('click', updateBrewSettings);
+
+    document.getElementById('modeHotBtn').addEventListener('click', () => {
+      brewMode = 'hot';
+      document.getElementById('modeHotBtn').className = 'brew-mode-btn py-2.5 rounded-xl text-sm font-medium bg-[#E8C96D] text-[#1F2A24] transition-colors';
+      document.getElementById('modeColdBtn').className = 'brew-mode-btn py-2.5 rounded-xl text-sm font-medium bg-[#233D30] text-[#D7E2DB] border border-[#4A735D] hover:border-[#E8C96D] transition-colors';
+      updateBrewSettings();
+    });
+
+    document.getElementById('modeColdBtn').addEventListener('click', () => {
+      brewMode = 'cold';
+      document.getElementById('modeColdBtn').className = 'brew-mode-btn py-2.5 rounded-xl text-sm font-medium bg-[#E8C96D] text-[#1F2A24] transition-colors';
+      document.getElementById('modeHotBtn').className = 'brew-mode-btn py-2.5 rounded-xl text-sm font-medium bg-[#233D30] text-[#D7E2DB] border border-[#4A735D] hover:border-[#E8C96D] transition-colors';
+      updateBrewSettings();
+    });
+
+    document.querySelectorAll('.infusion-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentInfusion = Number(btn.dataset.infusion);
+        document.querySelectorAll('.infusion-btn').forEach(b => {
+          b.className = 'infusion-btn px-3 py-1 rounded-full text-xs font-medium bg-[#2E4F3E] text-[#D7E2DB]';
+        });
+        btn.className = 'infusion-btn px-3 py-1 rounded-full text-xs font-medium bg-[#E8C96D] text-[#1F2A24]';
+        updateBrewSettings();
+      });
+    });
+
+    // Mobile Menu Toggle
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // Initialize Page
+    renderFlavorWheel();
+    renderMatchedWheelTeas(TEAS);
+    renderTeaCards('all');
+    initBrewSelect();
+    updateBrewSettings();
+  </script>
+</body>
+</html>
