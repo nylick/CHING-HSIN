@@ -100,6 +100,7 @@
         <a href="#flavor-wheel" class="hover:text-[#2E4F3E] transition-colors whitespace-nowrap" data-i18n="navWheel">互動風味輪</a>
         <a href="#teas" class="hover:text-[#2E4F3E] transition-colors whitespace-nowrap" data-i18n="navTeas">五款精選茶品</a>
         <a href="#terroir" class="hover:text-[#2E4F3E] transition-colors whitespace-nowrap" data-i18n="navTerroir">海拔與產區</a>
+        <a href="#craft" class="hover:text-[#2E4F3E] transition-colors whitespace-nowrap" data-i18n="navCraft">製茶工藝</a>
         <a href="#brewing" class="hover:text-[#2E4F3E] transition-colors whitespace-nowrap" data-i18n="navBrewing">沖泡計時器</a>
         <a href="#visit" class="px-4 py-1.5 rounded-full bg-[#2E4F3E] text-white hover:bg-[#233D30] transition-colors whitespace-nowrap" data-i18n="navVisit">門市資訊</a>
       </nav>
@@ -133,6 +134,7 @@
       <a href="#flavor-wheel" class="block py-1.5 text-[#1F2A24] hover:text-[#2E4F3E]" data-i18n="navWheel">互動風味輪</a>
       <a href="#teas" class="block py-1.5 text-[#1F2A24] hover:text-[#2E4F3E]" data-i18n="navTeas">五款精選茶品</a>
       <a href="#terroir" class="block py-1.5 text-[#1F2A24] hover:text-[#2E4F3E]" data-i18n="navTerroir">海拔與產區</a>
+      <a href="#craft" class="block py-1.5 text-[#1F2A24] hover:text-[#2E4F3E]" data-i18n="navCraft">製茶工藝</a>
       <a href="#brewing" class="block py-1.5 text-[#1F2A24] hover:text-[#2E4F3E]" data-i18n="navBrewing">沖泡計時器</a>
       <a href="#visit" class="block py-1.5 font-semibold text-[#2E4F3E]" data-i18n="navVisit">門市資訊與聯絡</a>
     </div>
@@ -376,6 +378,37 @@
     </div>
   </section>
 
+  <!-- Tea Processing & Craftsmanship Section -->
+  <section id="craft" class="py-16 sm:py-20 bg-[#F4EFE6] border-t border-[#E5DDD0]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+        <span class="text-xs font-semibold tracking-widest text-[#B08948] uppercase">TEA CRAFTSMANSHIP</span>
+        <h2 class="font-serif-tc text-2xl sm:text-4xl font-bold text-[#1F2A24]" data-i18n="craftTitle">從鮮葉到好茶：五大茶類製茶工藝</h2>
+        <p class="text-sm sm:text-base text-[#5C6B62]" data-i18n="craftSubtitle">
+          同一片茶樹鮮葉，透過「萎凋、發酵、殺青、揉捻、乾燥」的順序與火候變化，就能幻化出截然不同的茶湯色澤與香氣。點選下方茶類，探索每一道工序的秘密。
+        </p>
+      </div>
+
+      <!-- Tea Category Selector Tabs -->
+      <div id="craftTabs" class="flex flex-wrap justify-center gap-2.5 mb-8"></div>
+
+      <!-- Selected Craft Detail Card -->
+      <div id="craftDetailCard" class="bg-white rounded-3xl border border-[#E5DDD0] p-6 sm:p-8 shadow-sm mb-8"></div>
+
+      <!-- Aesthetic Overview Matrix -->
+      <div class="bg-white/90 rounded-3xl border border-[#E5DDD0] p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div>
+            <h3 class="font-serif-tc text-lg font-bold text-[#1F2A24]" data-i18n="craftMatrixTitle">五大茶類製程總覽對照</h3>
+            <p class="text-xs text-[#5C6B62]" data-i18n="craftMatrixSub">點擊任一列即可切換上方詳細步驟說明</p>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-[#EBF2ED] text-[#2E4F3E] font-medium self-start sm:self-auto" data-i18n="craftMatrixBadge">清新茶行主打：青茶 / 烏龍茶</span>
+        </div>
+        <div id="craftMatrix" class="space-y-3 overflow-x-auto pb-1"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- Interactive Brewing Timer & Guide -->
   <section id="brewing" class="py-16 sm:py-20 bg-[#2E4F3E] text-[#FAF7F2]">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
@@ -528,6 +561,7 @@
         navWheel: '互動風味輪',
         navTeas: '五款精選茶品',
         navTerroir: '海拔與產區',
+        navCraft: '製茶工藝',
         navBrewing: '沖泡計時器',
         navVisit: '門市資訊',
         heroBadge: '新北市林口區在地經營 · 嚴選台灣原葉高山茶',
@@ -622,7 +656,15 @@
         modalM4: '茶湯厚度',
         modalM5: '回甘持久',
         modalBrewHint: (temp, ratio, sec) => `熱泡建議：<strong>${temp}</strong> · ${ratio} · 首泡 ${sec} 秒`,
-        modalJumpBrew: '帶入沖泡計時器 →'
+        modalJumpBrew: '帶入沖泡計時器 →',
+        craftTitle: '從鮮葉到好茶：五大茶類製茶工藝',
+        craftSubtitle: '同一片茶樹鮮葉，透過「萎凋、發酵、殺青、揉捻、乾燥」的順序與火候變化，就能幻化出截然不同的茶湯色澤與香氣。點選下方茶類，探索每一道工序的秘密。',
+        craftMatrixTitle: '五大茶類製程總覽對照',
+        craftMatrixSub: '點擊任一列即可切換上方詳細步驟說明',
+        craftMatrixBadge: '清新茶行主打：青茶 / 烏龍茶',
+        craftFermLabel: '發酵程度',
+        craftRepLabel: '代表茶品',
+        craftMainBadge: '本店主打'
       },
       en: {
         htmlLang: 'en',
@@ -632,6 +674,7 @@
         navWheel: 'Flavor Wheel',
         navTeas: 'Signature Teas',
         navTerroir: 'Terroir & Altitude',
+        navCraft: 'Tea Craft',
         navBrewing: 'Brewing Timer',
         navVisit: 'Visit Us',
         heroBadge: 'Local Tea House in Linkou, New Taipei · 100% Whole-Leaf Taiwan Tea',
@@ -726,7 +769,15 @@
         modalM4: 'Body & Texture',
         modalM5: 'Aftertaste',
         modalBrewHint: (temp, ratio, sec) => `Hot Brew: <strong>${temp}</strong> · ${ratio} · 1st steep ${sec}s`,
-        modalJumpBrew: 'Load into Brewing Timer →'
+        modalJumpBrew: 'Load into Brewing Timer →',
+        craftTitle: 'From Fresh Leaf to Cup: Tea Craftsmanship',
+        craftSubtitle: 'From the exact same Camellia sinensis leaf, varying the order and timing of withering, oxidation, kill-green, rolling, and drying creates five distinct tea families.',
+        craftMatrixTitle: '5 Tea Categories Process Overview',
+        craftMatrixSub: 'Click any row to inspect its step-by-step craftsmanship above',
+        craftMatrixBadge: 'Specialty: Oolong (Qing Cha)',
+        craftFermLabel: 'Oxidation',
+        craftRepLabel: 'Examples',
+        craftMainBadge: 'House Specialty'
       },
       ja: {
         htmlLang: 'ja',
@@ -736,6 +787,7 @@
         navWheel: 'フレーバーホイール',
         navTeas: '厳選5種のお茶',
         navTerroir: '標高と産地',
+        navCraft: '製茶工程',
         navBrewing: '抽出タイマー',
         navVisit: '店舗案内',
         heroBadge: '新北市林口区 · 厳選100%台湾産ホールリーフ茶',
@@ -830,7 +882,15 @@
         modalM4: 'コク・厚み',
         modalM5: '余韻（回甘）',
         modalBrewHint: (temp, ratio, sec) => `お湯出し目安：<strong>${temp}</strong> · ${ratio} · 1煎目 ${sec}秒`,
-        modalJumpBrew: 'タイマーにセットする →'
+        modalJumpBrew: 'タイマーにセットする →',
+        craftTitle: '生葉から一杯の茶へ：五大茶類の製茶工程',
+        craftSubtitle: '同じチャノキの生葉でも、「萎凋・発酵・殺青・揉捻・乾燥」の順序や加減を変えることで、全く異なる水色と香りのお茶が生まれます。',
+        craftMatrixTitle: '五大茶類 製茶プロセス一覧',
+        craftMatrixSub: '各行をクリックすると上の詳細ステップが切り替わります',
+        craftMatrixBadge: '当店主力：青茶 / 烏龍茶',
+        craftFermLabel: '発酵度',
+        craftRepLabel: '代表茶葉',
+        craftMainBadge: '当店主力'
       },
       ko: {
         htmlLang: 'ko',
@@ -840,6 +900,7 @@
         navWheel: '플레이버 휠',
         navTeas: '시그니처 차 5종',
         navTerroir: '해발 & 산지',
+        navCraft: '제다 공정',
         navBrewing: '우림 타이머',
         navVisit: '매장 안내',
         heroBadge: '신베이시 린커우구 현지 찻집 · 100% 대만 산지 잎차',
@@ -934,7 +995,15 @@
         modalM4: '바디감',
         modalM5: '여운 (회감)',
         modalBrewHint: (temp, ratio, sec) => `온침 권장: <strong>${temp}</strong> · ${ratio} · 첫 우림 ${sec}초`,
-        modalJumpBrew: '타이머에 적용하기 →'
+        modalJumpBrew: '타이머에 적용하기 →',
+        craftTitle: '생잎에서 차 한 잔까지: 5대 차류 제다 공정',
+        craftSubtitle: '같은 차나무 생잎이라도 ‘위조·발효·살청·유념·건조’의 순서와 불 조절에 따라 전혀 다른 찻물 색과 향을 지닌 차로 탄생합니다.',
+        craftMatrixTitle: '5대 차류 제다 공정 한눈에 보기',
+        craftMatrixSub: '원하는 차류를 클릭하면 위의 상세 공정 설명이 바뀝니다',
+        craftMatrixBadge: '대표 주력: 청차 / 우롱차',
+        craftFermLabel: '발효도',
+        craftRepLabel: '대표 차',
+        craftMainBadge: '대표 주력'
       }
     };
 
@@ -1362,6 +1431,7 @@
 
       renderTeaCards(currentCatalogFilter);
       updateTerroirSvgLabels();
+      renderCraftSection();
       initBrewSelect(true);
       updateBrewSettings();
 
@@ -1846,6 +1916,411 @@
     document.getElementById('mobileMenuBtn').addEventListener('click', () => {
       document.getElementById('mobileMenu').classList.toggle('hidden');
     });
+
+    // ==========================================
+    // 9. Tea Craftsmanship (Processing Guide)
+    // ==========================================
+    const CRAFT_TEAS = [
+      {
+        id: 'oolong',
+        featured: true,
+        color: '#2E4F3E',
+        bgSoft: '#EBF2ED',
+        fermPct: 25,
+        i18n: {
+          zh: {
+            name: '青茶 / 烏龍茶',
+            fermText: '部分發酵（15% – 70%）',
+            rep: '四季春、阿里山金萱、阿里山烏龍、杉林溪、梨山',
+            summary: '工序最繁複講究的台灣代表茶類。透過「日光萎凋」與多次「浪青（搖青）」讓葉緣產生紅變與花果香，再經殺青定香、包揉成形與乾燥焙火，造就千變萬化的山頭韻。',
+            steps: [
+              ['鮮葉採摘', '採摘一芯二葉或三葉的成熟嫩梢。'],
+              ['日光萎凋 / 涼青', '日曬與室內靜置走水，使葉片柔軟並散發清香。'],
+              ['浪青（搖青）', '攪拌葉片使其相互摩擦，促進部分發酵與花果香生成。'],
+              ['殺青（炒青）', '高溫炒菁停止發酵，鎖住鮮甜與花香。'],
+              ['揉捻 / 包揉', '將茶葉揉捲成緊實半球形或條索狀，便於沖泡釋放滋味。'],
+              ['乾燥 / 焙火', '烘乾水分；依需求可再輕焙至重焙，轉化出溫潤焙火香。']
+            ]
+          },
+          en: {
+            name: 'Oolong (Qing Cha)',
+            fermText: 'Partial Oxidation (15%–70%)',
+            rep: 'Si Ji Chun, Jin Xuan, Alishan, Shanlinxi, Lishan',
+            summary: 'Taiwan’s most intricate tea craft. Solar withering and repeated tossing (bruising) awaken floral and fruity aromas before pan-firing locks in freshness and ball-rolling shapes the leaves.',
+            steps: [
+              ['Fresh Plucking', 'Harvesting tender one-bud-two-leaf shoots.'],
+              ['Solar & Indoor Withering', 'Gentle sun and shade drying to soften leaves.'],
+              ['Tossing (Bruising)', 'Gentle tumbling oxidizes leaf edges to develop floral/fruit notes.'],
+              ['Kill-Green (Pan-Fire)', 'High heat halts oxidation and locks in bright aroma.'],
+              ['Rolling & Ball-Shaping', 'Tightly rolled into compact pearls for multi-steep longevity.'],
+              ['Drying / Roasting', 'Final drying; optional light-to-heavy roasting adds warm depth.']
+            ]
+          },
+          ja: {
+            name: '青茶 / 烏龍茶',
+            fermText: '部分発酵（15%–70%）',
+            rep: '四季春、阿里山金萱、阿里山烏龍、杉林渓、梨山',
+            summary: '台湾を代表する最も精巧な製茶法。日光萎凋と「浪青（揺青）」で花や果実の香りを引き出し、殺青・包揉・乾燥を経て豊かな山頭気を生み出します。',
+            steps: [
+              ['茶摘み', '一芯二〜三葉の柔らかい新芽を摘み取ります。'],
+              ['日光・室内萎凋', '天日と室内の静置で水分を抜き、葉を柔らかくします。'],
+              ['浪青（揺青）', '葉を揺らして擦り合わせ、部分発酵と花果香を促します。'],
+              ['殺青（釜炒り）', '高温で酸化を止め、清らかな香りを閉じ込めます。'],
+              ['揉捻・包揉', '布に包んで丸く締め上げ、半球状の茶葉に成形します。'],
+              ['乾燥・焙煎', '水分を飛ばして仕上げ。好みに応じて焙火を加えます。']
+            ]
+          },
+          ko: {
+            name: '청차 / 우롱차',
+            fermText: '부분 발효 (15%–70%)',
+            rep: '사계춘, 아리산 진쉬안, 아리산, 산린시, 리산',
+            summary: '대만을 대표하는 가장 섬세한 제다 공정입니다. 일광 위조와 요청(흔들기)으로 꽃과 과일 향을 피워낸 뒤, 살청과 포유(공 모양 성형)를 거쳐 깊은 여운을 완성합니다.',
+            steps: [
+              ['생잎 채엽', '1창 2~3엽의 싱싱한 찻잎을 수확합니다.'],
+              ['일광·실내 위조', '햇빛과 그늘에서 수분을 날려 잎을 부드럽게 합니다.'],
+              ['요청 (흔들기)', '잎을 가볍게 부딪혀 부분 발효와 꽃·과일향을 깨웁니다.'],
+              ['살청 (덖음)', '고온으로 산화를 멈춰 맑은 향기를 고정합니다.'],
+              ['유념 / 포유', '천에 싸서 둥글고 단단한 반구형으로 성형합니다.'],
+              ['건조 / 배화', '수분을 말려 마무리하며, 필요 시 로스팅으로 풍미를 더합니다.']
+            ]
+          }
+        }
+      },
+      {
+        id: 'green',
+        featured: false,
+        color: '#6E9A7A',
+        bgSoft: '#EEF5F0',
+        fermPct: 0,
+        i18n: {
+          zh: {
+            name: '綠茶',
+            fermText: '不發酵（0%）',
+            rep: '三峽碧螺春、龍井、日式煎茶',
+            summary: '採摘後不經萎凋與發酵，直接以高溫「炒青」或「蒸青」破壞酵素活性，保留最多茶多酚與兒茶素，茶湯翠綠鮮爽、充滿豆香與海苔清氣。',
+            steps: [
+              ['鮮葉採摘', '挑選嫩芽與初展葉片。'],
+              ['殺青（蒸青 / 炒青）', '直接高溫加熱停止氧化，保持葉色翠綠。'],
+              ['揉捻 / 整形', '揉出茶汁並塑形成條索或扁平狀。'],
+              ['烘乾', '低溫烘乾水分，鎖住鮮爽青氣。']
+            ]
+          },
+          en: {
+            name: 'Green Tea',
+            fermText: 'Unfermented (0%)',
+            rep: 'Biluochun, Longjing, Sencha',
+            summary: 'Skipped withering and oxidation—fresh leaves go straight to steaming or pan-firing to preserve vivid green color, crisp freshness, and high catechins.',
+            steps: [
+              ['Fresh Plucking', 'Tender young buds and leaves.'],
+              ['Kill-Green (Steam/Pan)', 'Immediate heat preserves vibrant green color.'],
+              ['Rolling / Shaping', 'Shapes leaves into needles, curls, or flat blades.'],
+              ['Drying', 'Locks in fresh, grassy sweetness.']
+            ]
+          },
+          ja: {
+            name: '緑茶',
+            fermText: '不発酵（0%）',
+            rep: '三峡碧螺春、龍井、煎茶',
+            summary: '萎凋や発酵を行わず、摘んですぐに「蒸し」または「釜炒り」で加熱して酸化を止めるため、鮮やかな緑色と爽やかな旨みが保たれます。',
+            steps: [
+              ['茶摘み', '柔らかい新芽を摘み取ります。'],
+              ['殺青（蒸青・炒青）', '直ちに加熱して酵素を止め、緑色を保ちます。'],
+              ['揉捻・整形', '揉みながら針状や平たい形に整えます。'],
+              ['乾燥', '水分を飛ばして爽やかな香りを仕上げます。']
+            ]
+          },
+          ko: {
+            name: '녹차',
+            fermText: '비발효 (0%)',
+            rep: '벽라춘, 용정차, 센차',
+            summary: '위조와 발효 없이 채엽 직후 찌거나 덖는 살청 과정을 거쳐 효소를 멈춥니다. 푸른 빛깔과 산뜻한 감칠맛이 그대로 살아 있습니다.',
+            steps: [
+              ['생잎 채엽', '어린 찻잎과 싹을 채취합니다.'],
+              ['살청 (증청/초청)', '즉시 가열해 산화를 막고 초록빛을 지킵니다.'],
+              ['유념 / 성형', '잎을 비벼 찻즙을 내고 모양을 잡습니다.'],
+              ['건조', '수분을 날려 산뜻한 향을 완성합니다.']
+            ]
+          }
+        }
+      },
+      {
+        id: 'white',
+        featured: false,
+        color: '#8D9B93',
+        bgSoft: '#F1F3F2',
+        fermPct: 10,
+        i18n: {
+          zh: {
+            name: '白茶',
+            fermText: '微發酵（5% – 10%）',
+            rep: '白毫銀針、白牡丹',
+            summary: '製程最天然極簡、不炒不揉。僅透過長時間自然「萎凋」與輕微乾燥，保留芽尖銀白茸毛，茶湯清甜淡雅、帶有乾草與花蜜清香。',
+            steps: [
+              ['鮮葉採摘', '挑選帶白毫的肥壯嫩芽。'],
+              ['自然萎凋', '鋪放於竹篩上長時間陰乾走水，產生自然微發酵。'],
+              ['輕揉 / 烘青', '極輕微整理葉形後低溫乾燥。'],
+              ['乾燥定型', '保留完整原葉與白毫，越陳越香醇。']
+            ]
+          },
+          en: {
+            name: 'White Tea',
+            fermText: 'Minimal Oxidation (5%–10%)',
+            rep: 'Silver Needle, White Peony',
+            summary: 'The least processed tea—no pan-firing or heavy rolling. Slow natural withering and gentle drying preserve silvery down and delicate honey-hay sweetness.',
+            steps: [
+              ['Fresh Plucking', 'Buds covered in fine silvery hairs.'],
+              ['Natural Withering', 'Slow air-drying allows gentle natural oxidation.'],
+              ['Light Shaping', 'Minimal handling keeps leaves intact.'],
+              ['Gentle Drying', 'Preserves delicate floral sweetness.']
+            ]
+          },
+          ja: {
+            name: '白茶',
+            fermText: '弱発酵（5%–10%）',
+            rep: '白毫銀針、白牡丹',
+            summary: '揉まず炒らず、自然の「萎凋」と乾燥だけで仕上げる最もシンプルな製法。白い産毛が残り、蜂蜜や干し草のような優しい甘みがあります。',
+            steps: [
+              ['茶摘み', '白い産毛をまとった若芽を摘みます。'],
+              ['自然萎凋', '竹ざるに広げてゆっくり乾燥させ、微発酵を促します。'],
+              ['軽揉・低温加熱', '葉を傷めず軽く整えます。'],
+              ['乾燥', '原葉の姿のまま仕上げます。']
+            ]
+          },
+          ko: {
+            name: '백차',
+            fermText: '약발효 (5%–10%)',
+            rep: '백호은침, 백모단',
+            summary: '덖거나 세게 비비지 않고 자연 위조와 건조만으로 완성하는 가장 자연스러운 차입니다. 솜털이 살아 있으며 은은한 꿀과 건초 향이 납니다.',
+            steps: [
+              ['생잎 채엽', '하얀 솜털이 있는 새싹을 고릅니다.'],
+              ['자연 위조', '그늘에서 천천히 말리며 미세한 발효를 유도합니다.'],
+              ['가벼운 정리', '잎 모양을 다치지 않게 살짝 다듬습니다.'],
+              ['건조', '저온으로 말려 부드러운 단맛을 남깁니다.']
+            ]
+          }
+        }
+      },
+      {
+        id: 'yellow',
+        featured: false,
+        color: '#C99E44',
+        bgSoft: '#FBF5E6',
+        fermPct: 15,
+        i18n: {
+          zh: {
+            name: '黃茶',
+            fermText: '輕微後發酵（10% – 15%）',
+            rep: '君山銀針、蒙頂黃芽',
+            summary: '在綠茶製程的殺青之後，多了一道關鍵的「悶黃」工序——趁熱將茶葉包覆堆悶，使葉綠素轉化，呈現「黃葉黃湯」與溫潤甜醇的口感。',
+            steps: [
+              ['鮮葉採摘', '採摘細嫩芽葉。'],
+              ['殺青（炒青）', '高溫炒製抑制酵素。'],
+              ['悶黃', '關鍵工序：趁熱濕悶，使葉片轉黃並減少青澀味。'],
+              ['揉捻 / 烘乾', '輕揉成形後烘乾，茶湯金黃溫順。']
+            ]
+          },
+          en: {
+            name: 'Yellow Tea',
+            fermText: 'Light Post-Oxidation (10%–15%)',
+            rep: 'Junshan Silver Needle, Mengding Huangya',
+            summary: 'Similar to green tea at first, but adds a signature "sweltering" (Men Huang) step after kill-green—turning leaves golden-yellow and mellowing any briskness.',
+            steps: [
+              ['Fresh Plucking', 'Tender buds harvested in early spring.'],
+              ['Kill-Green', 'Pan-firing halts enzymatic oxidation.'],
+              ['Men Huang (Sweltering)', 'Warm-wrapped resting turns leaves yellow and mellows flavor.'],
+              ['Rolling & Drying', 'Light shaping and drying for a smooth golden cup.']
+            ]
+          },
+          ja: {
+            name: '黄茶',
+            fermText: '軽微後発酵（10%–15%）',
+            rep: '君山銀針、蒙頂黄芽',
+            summary: '緑茶と同じ殺青の後に「悶黄（もんおう）」という蒸し寝かせの工程を加えるのが特徴。青臭みが消え、まろやかで甘い黄金色の茶湯になります。',
+            steps: [
+              ['茶摘み', '繊細な若芽を摘み取ります。'],
+              ['殺青（釜炒り）', '高温で加熱して酸化を止めます。'],
+              ['悶黄', '温かいうちに包んで寝かせ、葉を黄色く変化させます。'],
+              ['揉捻・乾燥', '軽く揉んで形を整え、乾燥させます。']
+            ]
+          },
+          ko: {
+            name: '황차',
+            fermText: '경미한 후발효 (10%–15%)',
+            rep: '군산은침, 몽정황아',
+            summary: '녹차와 비슷하게 살청을 한 뒤 ‘민황(젖은 상태로 감싸 숙성)’ 공정을 추가하는 것이 핵심입니다. 풋내가 사라지고 부드러운 황금빛 찻물이 됩니다.',
+            steps: [
+              ['생잎 채엽', '여린 새싹을 채취합니다.'],
+              ['살청 (덖음)', '고온으로 가열해 효소를 멈춥니다.'],
+              ['민황 (숙성)', '따뜻할 때 감싸 두어 찻잎이 노랗고 부드러워지게 합니다.'],
+              ['유념 / 건조', '가볍게 모양을 잡고 건조합니다.']
+            ]
+          }
+        }
+      },
+      {
+        id: 'black',
+        featured: false,
+        color: '#A35241',
+        bgSoft: '#F9ECE9',
+        fermPct: 95,
+        i18n: {
+          zh: {
+            name: '紅茶',
+            fermText: '全發酵（80% – 100%）',
+            rep: '日月潭紅玉（台茶18號）、蜜香紅茶',
+            summary: '不經過殺青，而是透過萎凋與重度揉捻破壞葉細胞，讓茶多酚與空氣充分接觸進行「全發酵」，造就紅艷湯色與濃郁的焦糖、麥芽與熟果蜜香。',
+            steps: [
+              ['鮮葉採摘', '採摘一芯二葉嫩梢。'],
+              ['萎凋', '失水軟化，為揉捻做準備。'],
+              ['揉捻 / 切碎', '充分揉破葉細胞釋出茶汁，加速氧化。'],
+              ['全發酵', '在溫濕環境下靜置發酵，葉片轉為銅紅色。'],
+              ['烘乾', '高溫烘乾定香，呈現紅亮茶湯與甜潤蜜韻。']
+            ]
+          },
+          en: {
+            name: 'Black Tea',
+            fermText: 'Full Oxidation (80%–100%)',
+            rep: 'Sun Moon Lake Ruby #18, Honey Black Tea',
+            summary: 'Without kill-green, leaves are withered and heavily rolled to crush cell walls for full oxidation—yielding ruby-red liquor with rich malt, honey, and ripe fruit notes.',
+            steps: [
+              ['Fresh Plucking', 'Tender shoots picked for rich polyphenols.'],
+              ['Withering', 'Softens leaves to prevent tearing during rolling.'],
+              ['Rolling / Cutting', 'Releases sap so enzymes react rapidly with oxygen.'],
+              ['Full Oxidation', 'Warm, humid resting turns leaves coppery red.'],
+              ['Drying', 'Firing locks in sweet honey and malt richness.']
+            ]
+          },
+          ja: {
+            name: '紅茶',
+            fermText: '完全発酵（80%–100%）',
+            rep: '日月潭紅玉（台茶18号）、蜜香紅茶',
+            summary: '殺青を行わず、萎凋後にしっかり揉捻して細胞を壊すことで「完全発酵」を促します。鮮やかな紅色の水色と、蜜や熟した果実のような芳醇な香りが生まれます。',
+            steps: [
+              ['茶摘み', '新芽を摘み取ります。'],
+              ['萎凋', '水分を抜いて葉を柔らかくします。'],
+              ['揉捻・切砕', 'しっかり揉んで果汁を出し、酸化を進めます。'],
+              ['完全発酵', '適度な温度と湿度で赤銅色に発酵させます。'],
+              ['乾燥', '加熱乾燥して芳醇な香りを定着させます。']
+            ]
+          },
+          ko: {
+            name: '홍차',
+            fermText: '완전 발효 (80%–100%)',
+            rep: '일월담 홍옥(대차 18호), 밀향홍차',
+            summary: '살청 없이 위조 후 강하게 비벼 찻잎 세포를 터뜨려 ‘완전 발효’를 시킵니다. 맑은 루비빛 수색과 꿀, 맥아, 잘 익은 과일 같은 깊은 풍미를 지닙니다.',
+            steps: [
+              ['생잎 채엽', '어린 싹을 채엽합니다.'],
+              ['위조', '수분을 빼 잎을 부드럽게 만듭니다.'],
+              ['유념 / 절단', '강하게 비벼 찻즙이 산소와 만나게 합니다.'],
+              ['완전 발효', '따뜻하고 습한 환경에서 구리빛 붉은색으로 발효합니다.'],
+              ['건조', '고온 건조로 달콤한 꿀향과 맥아향을 고정합니다.']
+            ]
+          }
+        }
+      }
+    ];
+
+    let activeCraftId = 'oolong';
+
+    function selectCraftTea(id) {
+      activeCraftId = id;
+      renderCraftSection();
+    }
+
+    function renderCraftSection() {
+      const tabsEl = document.getElementById('craftTabs');
+      const detailEl = document.getElementById('craftDetailCard');
+      const matrixEl = document.getElementById('craftMatrix');
+      if (!tabsEl || !detailEl || !matrixEl) return;
+
+      tabsEl.innerHTML = CRAFT_TEAS.map(ct => {
+        const d = ct.i18n[currentLang];
+        const isActive = ct.id === activeCraftId;
+        return `
+          <button onclick="selectCraftTea('${ct.id}')"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all flex items-center gap-2 border ${
+              isActive
+                ? 'text-white shadow-sm'
+                : 'bg-white text-[#425048] border-[#D9D0C1] hover:border-[#2E4F3E]'
+            }"
+            style="${isActive ? `background-color:${ct.color}; border-color:${ct.color};` : ''}">
+            <span class="w-2.5 h-2.5 rounded-full" style="background-color:${isActive ? '#FFFFFF' : ct.color}"></span>
+            <span>${d.name}</span>
+            ${ct.featured ? `<span class="text-[10px] px-1.5 py-0.5 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-[#EBF2ED] text-[#2E4F3E]'}">${t('craftMainBadge')}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      const active = CRAFT_TEAS.find(c => c.id === activeCraftId) || CRAFT_TEAS[0];
+      const ad = active.i18n[currentLang];
+
+      detailEl.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-[#EFE9DC]">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <span class="w-3.5 h-3.5 rounded-full" style="background-color:${active.color}"></span>
+                <h3 class="font-serif-tc text-2xl font-bold text-[#1F2A24]">${ad.name}</h3>
+                <span class="text-xs px-2.5 py-0.5 rounded-full font-medium" style="background-color:${active.bgSoft}; color:${active.color}">${ad.fermText}</span>
+              </div>
+              <p class="text-xs text-[#5C6B62]">${t('craftRepLabel')}：${ad.rep}</p>
+            </div>
+            <div class="w-full md:w-56">
+              <div class="flex justify-between text-[11px] text-[#5C6B62] mb-1">
+                <span>${t('craftFermLabel')}</span>
+                <span class="font-mono font-semibold">${active.fermPct}%</span>
+              </div>
+              <div class="h-2 rounded-full bg-[#EFE9DC] overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-500" style="width:${Math.max(active.fermPct, 4)}%; background-color:${active.color}"></div>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-sm text-[#425048] leading-relaxed">${ad.summary}</p>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            ${ad.steps.map(([stepName, stepDesc], idx) => `
+              <div class="p-4 rounded-2xl border border-[#EFE9DC] bg-[#FAF7F2] relative">
+                <div class="flex items-center gap-2.5 mb-1.5">
+                  <span class="w-6 h-6 rounded-full text-xs font-bold text-white flex items-center justify-center shrink-0" style="background-color:${active.color}">
+                    ${idx + 1}
+                  </span>
+                  <h4 class="font-serif-tc font-bold text-sm text-[#1F2A24]">${stepName}</h4>
+                </div>
+                <p class="text-xs text-[#5C6B62] leading-relaxed pl-8">${stepDesc}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      matrixEl.innerHTML = CRAFT_TEAS.map(ct => {
+        const d = ct.i18n[currentLang];
+        const isActive = ct.id === activeCraftId;
+        return `
+          <div onclick="selectCraftTea('${ct.id}')"
+            class="cursor-pointer flex flex-col sm:flex-row sm:items-center gap-3 p-3.5 rounded-2xl border transition-all ${
+              isActive ? 'bg-[#FAF7F2] border-[#2E4F3E] shadow-sm' : 'bg-white border-[#EFE9DC] hover:border-[#C9BFA9]'
+            }">
+            <div class="sm:w-44 shrink-0 flex items-center gap-2.5">
+              <span class="w-3 h-3 rounded-full shrink-0" style="background-color:${ct.color}"></span>
+              <div>
+                <div class="font-serif-tc font-bold text-sm text-[#1F2A24]">${d.name}</div>
+                <div class="text-[11px] text-[#6B7A71]">${d.fermText}</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 flex-1">
+              ${d.steps.map(([sName], idx) => `
+                <span class="text-xs px-2.5 py-1 rounded-lg border ${
+                  isActive ? 'bg-white border-[#D9D0C1] text-[#1F2A24]' : 'bg-[#FAF7F2] border-[#EFE9DC] text-[#425048]'
+                }">${sName}</span>
+                ${idx < d.steps.length - 1 ? '<span class="text-[#B0A695] text-xs">→</span>' : ''}
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
 
     // Initialize Page with currentLang
     setLanguage(currentLang);
